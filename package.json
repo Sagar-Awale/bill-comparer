@@ -1,0 +1,16 @@
+{
+  "name": "bill-comparer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare two PDF bills from the same company locally in your browser.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "bundle:pdfjs": "node scripts/bundle-pdfjs.mjs",
+    "samples": "node scripts/make-samples.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.0.0"
+  }
+}
