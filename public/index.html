@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; connect-src 'none'; img-src 'self' data:;"
+    />
+    <title>Bill comparer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Bill comparer</h1>
+        <p class="subtitle">
+          Drop in two PDF bills from the same company to see only what was added, removed, or went up.
+        </p>
+        <p class="privacy-note">
+          Runs entirely in your browser with a bundled PDF reader. Your bills never leave your device.
+        </p>
+      </header>
+
+      <section class="drop-grid" aria-label="Upload two bills">
+        <label class="drop-zone" id="drop-older" for="file-older">
+          <input id="file-older" type="file" accept="application/pdf,.pdf" />
+          <span class="drop-title">Older bill</span>
+          <span class="drop-hint" id="name-older">Drop a PDF here or click to choose</span>
+        </label>
+
+        <label class="drop-zone" id="drop-newer" for="file-newer">
+          <input id="file-newer" type="file" accept="application/pdf,.pdf" />
+          <span class="drop-title">Newer bill</span>
+          <span class="drop-hint" id="name-newer">Drop a PDF here or click to choose</span>
+        </label>
+      </section>
+
+      <div class="actions" id="actions" hidden>
+        <button type="button" id="reset-btn" class="reset-btn">Clear bills</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="results" class="results" hidden>
+        <div class="total-card" id="total-card">
+          <div>
+            <div class="total-label">Total change</div>
+            <div class="total-breakdown" id="total-breakdown"></div>
+          </div>
+          <div class="total-delta" id="total-delta"></div>
+        </div>
+
+        <p id="unexplained-note" class="unexplained-note" hidden></p>
+
+        <div id="changes-container"></div>
+
+        <section id="unreadable-section" class="unreadable-section" hidden>
+          <h2>Lines that couldn't be read</h2>
+          <p class="unreadable-intro">
+            These lines looked like bill items or amounts but could not be read with confidence. Check them on your PDF.
+          </p>
+          <ul id="unreadable-list" class="unreadable-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
